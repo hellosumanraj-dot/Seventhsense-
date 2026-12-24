@@ -1,0 +1,19 @@
+# Seventh Sense: Cloudflare (Workers + D1)
+
+Computer par Node.js install karke is folder mein:
+
+    npx wrangler login
+    npx wrangler d1 create seventh-sense-db
+    # mila hua database_id wrangler.jsonc mein daalein
+    npx wrangler d1 execute seventh-sense-db --remote --file=schema.sql
+    npx wrangler deploy
+    npx wrangler secret put SECRET        # lambi random string (32+ akshar)
+    npx wrangler secret put ADMIN_PHONE   # owner ka 10 digit number
+    npx wrangler secret put ADMIN_KEY     # gupt key
+
+Owner: website par Help > admin number aur admin key se Register karein.
+Booking dekhne/confirm karne ke liye: "Table Book karein".
+
+Dhyan dein: naye booking ka notification nahi aata, owner ko din mein check karna hoga.
+Table capacity ki limit nahi hai. OTP nahi hai. Payment aur file upload is version mein nahi hain.
+Free plan par login/register CPU limit se fail ho to Workers Paid plan lagega.

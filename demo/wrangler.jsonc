@@ -1,0 +1,8 @@
+{
+  "name": "demo-restaurant",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "demo-restaurant-db", "database_id": "a4577ca8-1e90-48db-ae6c-2bf9f42be96c" }],
+  "observability": { "enabled": true }
+}

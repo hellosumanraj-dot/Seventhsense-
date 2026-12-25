@@ -35,9 +35,11 @@ async function booking(){stop();const {user}=await api('/api/me'),n=input('Naam'
     row.append(el('a',{textContent:'WhatsApp',target:'_blank',href:'https://wa.me/91'+x.phone+'?text='+encodeURIComponent(`Seventh Sense: aapki booking #${x.id} (${x.date} ${x.time}) ke baare mein`)}))}
    box.append(row)}}
  if(!box.open)box.showModal()}
-document.body.append(el('div',{id:'bar'},el('a',{textContent:'Call',href:'tel:+919288595351'}),bk,el('a',{textContent:'Directions',href:'https://maps.app.goo.gl/jTKxX1cFiaZwAnFq8',target:'_blank'}),open));
+document.body.append(el('div',{id:'bar'},el('a',{textContent:'Menu',href:'#menu'}),el('a',{textContent:'Call',href:'tel:+919288595351'}),bk,el('a',{textContent:'Directions',href:'https://maps.app.goo.gl/jTKxX1cFiaZwAnFq8',target:'_blank'}),open));
+const IC={'Menu': 'M4 7h16M4 12h16M4 17h10', 'Call': 'M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2', 'Table Book': 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', 'Directions': 'M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 12v-3', 'Help': 'M21 12a8 8 0 01-11.5 7.2L4 21l1.8-5.5A8 8 0 1121 12zM9 12h.01M12 12h.01M15 12h.01'};document.querySelectorAll('#bar>*').forEach(x=>x.insertAdjacentHTML('afterbegin',`<svg class="ic" viewBox="0 0 24 24"><path d="${IC[x.textContent]}"/></svg>`));
+const tab=document.querySelector('#bar a[href="#menu"]'),mn=document.getElementById('menu');let tk;const spy=()=>{tk=0;const r=mn.getBoundingClientRect();tab.classList.toggle('on',r.top<innerHeight/2&&r.bottom>innerHeight/2)};addEventListener('scroll',()=>{tk=tk||requestAnimationFrame(spy)},{passive:true});
 const h=new Date(Date.now()+198e5),min=h.getUTCHours()*60+h.getUTCMinutes(),on=min>=720&&min<1350;
-document.querySelector('.hero>div').prepend(el('span',{className:'open'+(on?'':' shut'),textContent:on?'Abhi khula hai, 10:30 PM tak':'Abhi band hai, 12 PM se 10:30 PM'}),el('br'));
+document.querySelector('.hero>div').prepend(el('span',{className:'status'+(on?'':' shut'),textContent:on?'Khula hai, 10:30 PM tak':'Abhi band, 12 PM se'}),el('br'));
 bk.onclick=()=>booking().catch(e=>alert(e.message));
 const W={Home:'होम',Menu:'मेनू',About:'हमारे बारे में',Contact:'संपर्क','Explore Menu →':'मेनू देखें →','Visit us':'आइए','Get directions':'रास्ता देखें'};
 let hi=false;function lang(){hi=!hi;document.querySelectorAll('nav a,.btn,footer h2').forEach(e=>{if(e.children.length)return;e.dataset.en??=e.textContent;e.textContent=hi?W[e.dataset.en]||e.dataset.en:e.dataset.en})}
